@@ -16,6 +16,12 @@
 /* Numbers as input are decimal */
 #define BASE 10
 
+/* Macro for calculating square of x */
+#define SQUARE(x) ((x) * (x))
+
+/* Macro for calculating cube of x */
+#define CUBE(x) ((x) * (x) * (x))
+
 /* 
     Reads the next integer from stdin into *number.
     Returns 1 if a number was read, and 0 if the input ended.
@@ -38,11 +44,16 @@ int main(void) {
 
 
     while (readNumber(&number)) {
-        printf("Entered whole number: %d\n", number);
+        printf("\nEntered number: %d\n", number);
+
         calcSquareAndCube(number, &square, &cube);
-        printf("--- Results from Function --- \n");
+        printf("\n--- Results from Function ---\n");
         printf("Square: %ld\n", square);
         printf("Cube: %ld\n", cube);
+
+        printf("\n--- Results from Macros ---\n");
+        printf("SQUARE macro result: %ld\n", SQUARE((long)number));
+        printf("CUBE macro result: %ld\n", CUBE((long)number));
     }
 
     return 0;
