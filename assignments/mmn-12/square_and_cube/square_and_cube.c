@@ -1,13 +1,23 @@
 /*
     square_and_cube.c
     
-    Purpose:
+    Purpose: Reads integers from stdin until EOF, saves each one in a
+    dynamic array, and prints its square and cube, calculated once by a
+    function and once by macros.
 
-    Method:
+    Method: Integers are constructed character by character using getchar()
+    and saved in a dynamic array. The array's capacity doubles in size using realloc
+    whenever it becomes full.
+    The square and cube of the integer are calculated using calcSquareAndCube 
+    through pointers, and separately using the SQUARE and CUBE macros.
+    Once EOF is reached, the array is printed and its memory is released.
 
-    Input:
+    Input: Integers from stdin, keyboard or redirected file, until EOF.
+    Assumes valid input, that each number fits in an int, and that its
+    square and cube fit in a long.
 
-    Output:
+    Output: Prints each entered number, its square and cube as calculated
+    by the function and macros, and all the stored numbers at the end of input.
 */
 
 #include <stdio.h>
