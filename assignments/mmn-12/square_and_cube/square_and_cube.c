@@ -22,6 +22,12 @@
 /* Macro for calculating cube of x */
 #define CUBE(x) ((x) * (x) * (x))
 
+/* Initial size of the dynamic array */
+#define ARRAY_INITIAL_CAPACITY 4
+
+/* How much the array grows when full */
+#define ARRAY_GROWTH_FACTOR 2
+
 /* 
     Reads the next integer from stdin into *number.
     Returns 1 if a number was read, and 0 if the input ended.
@@ -34,16 +40,36 @@ int readNumber(int *number);
 */
 void calcSquareAndCube(int number, long *square, long *cube);
 
+/* 
+    Saves a number to the dynamic array.
+    The array grows if it is full.
+    Returns 1 on success, or 0 if there is not enough memory.
+*/
+int saveNumber(int number, int **array, int *size, int *capacity);
+
+/* Prints the size numbers in array as [a, b, c]. */
+void printNumbers(const int *array, int size);
+
 int main(void) {
 
     int number;
     long square;
     long cube;
 
+    int *array = NULL;
+    int size = 0;
+    int capacity = 0;
+
     printf("Please enter a number: ");
 
 
     while (readNumber(&number)) {
+        if (!saveNumber(number, &array, &size, &capacity)) {
+            printf("Error: not enough memory\n");
+            free(array);
+            return 1;
+        }
+
         printf("\nEntered number: %d\n", number);
 
         calcSquareAndCube(number, &square, &cube);
@@ -55,6 +81,9 @@ int main(void) {
         printf("SQUARE macro result: %ld\n", SQUARE((long)number));
         printf("CUBE macro result: %ld\n", CUBE((long)number));
     }
+
+    printNumbers(array, size);
+    free(array);
 
     return 0;
 }
@@ -90,4 +119,39 @@ int readNumber(int *number) {
 void calcSquareAndCube(int number, long *square, long *cube) {
     *square = (long)number * number;
     *cube = (long)number * number * number;
+}
+
+int saveNumber(int number, int **array, int *size, int *capacity) {
+    int *bigger;
+    int new_capacity;
+
+    if (*size == *capacity) {
+        if (*capacity == 0)
+            new_capacity = ARRAY_INITIAL_CAPACITY;
+        else
+            new_capacity = *capacity * ARRAY_GROWTH_FACTOR;
+
+        bigger = realloc(*array, new_capacity * sizeof(int));
+        if (bigger == NULL)
+            return 0;
+
+        *array = bigger;
+        *capacity = new_capacity;
+    }
+
+    (*array)[*size] = number;
+    (*size)++;
+    return 1;
+}
+
+void printNumbers(const int *array, int size) {
+    int i;
+
+    printf("\nSummary of all numbers saved in the dynamic array:\n[");
+    for (i = 0; i < size; i++) {
+        if (i > 0)
+            printf(", ");
+        printf("%d", array[i]);
+    }
+    printf("]\n");
 }

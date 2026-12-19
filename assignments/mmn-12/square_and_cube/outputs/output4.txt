@@ -1,0 +1,3 @@
+Please enter a number: 
+Summary of all numbers saved in the dynamic array:
+[]

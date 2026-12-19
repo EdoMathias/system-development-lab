@@ -1,0 +1,23 @@
+Please enter a number: 
+Entered number: 3
+
+--- Results from Function ---
+Square: 9
+Cube: 27
+
+--- Results from Macros ---
+SQUARE macro result: 9
+CUBE macro result: 27
+
+Entered number: -2
+
+--- Results from Function ---
+Square: 4
+Cube: -8
+
+--- Results from Macros ---
+SQUARE macro result: 4
+CUBE macro result: -8
+
+Summary of all numbers saved in the dynamic array:
+[3, -2]

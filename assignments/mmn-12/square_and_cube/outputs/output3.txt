@@ -1,0 +1,53 @@
+Please enter a number: 
+Entered number: 100
+
+--- Results from Function ---
+Square: 10000
+Cube: 1000000
+
+--- Results from Macros ---
+SQUARE macro result: 10000
+CUBE macro result: 1000000
+
+Entered number: -100
+
+--- Results from Function ---
+Square: 10000
+Cube: -1000000
+
+--- Results from Macros ---
+SQUARE macro result: 10000
+CUBE macro result: -1000000
+
+Entered number: 2000
+
+--- Results from Function ---
+Square: 4000000
+Cube: 8000000000
+
+--- Results from Macros ---
+SQUARE macro result: 4000000
+CUBE macro result: 8000000000
+
+Entered number: -2000
+
+--- Results from Function ---
+Square: 4000000
+Cube: -8000000000
+
+--- Results from Macros ---
+SQUARE macro result: 4000000
+CUBE macro result: -8000000000
+
+Entered number: 100000
+
+--- Results from Function ---
+Square: 10000000000
+Cube: 1000000000000000
+
+--- Results from Macros ---
+SQUARE macro result: 10000000000
+CUBE macro result: 1000000000000000
+
+Summary of all numbers saved in the dynamic array:
+[100, -100, 2000, -2000, 100000]
